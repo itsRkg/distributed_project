@@ -224,6 +224,14 @@ class MISDominatingSet:
         seed=None,
         verbose=False
     ):
+        """
+        1. Active nodes generate random priorities.
+        2. Active nodes send priorities to neighbors.
+        3. A node joins MIS if its priority is locally maximum.
+        4. Selected nodes become inactive.
+        5. Their neighbors also become inactive.
+        6. Repeat until no active nodes remain.
+        """
 
         MISDominatingSet.initialize(
             network

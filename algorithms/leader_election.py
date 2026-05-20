@@ -137,10 +137,19 @@ class LeaderElection:
         # Final Leader
         # ==========================================
 
-        leader = min(
+        elected_ids = {
             node.get_state("min_id_seen")
             for node in network.nodes.values()
-        )
+        }
+
+        if len(elected_ids) != 1:
+
+            raise RuntimeError(
+                "Leader election did not converge to "
+                f"a single leader: {sorted(elected_ids)}"
+            )
+
+        leader = next(iter(elected_ids))
 
         # Store final leader at every node
         for node in network.nodes.values():

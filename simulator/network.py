@@ -83,7 +83,7 @@ class Network:
         # Approximation:
         # log2(n) bits ≈ log2(n)/8 bytes
         # multiply by constant factor for practicality
-        return max(8, math.ceil(math.log2(n)) * 4)
+        return  math.ceil(math.log2(n)) * 8
 
     # =========================================================
     # Message Collection

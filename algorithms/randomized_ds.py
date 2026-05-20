@@ -94,8 +94,7 @@ class RandomizedDominatingSet:
             # Degree-aware probability
             probability = min(
                 1.0,
-                c * math.log(max_degree + 1)
-                / (degree + 1)
+                c * (degree + 1) / (max_degree + 1)
             )
 
             if random.random() < probability:
@@ -306,7 +305,15 @@ class RandomizedDominatingSet:
         seed=None,
         verbose=False
     ):
-
+        """"
+        1. Active nodes randomly become candidates.
+        2. Candidate nodes announce themselves to neighbors.
+        3. Neighboring candidates resolve conflicts.
+        4. Winners join the dominating set.
+        5. Winners dominate themselves and their neighbors.
+        6. Repeat until all nodes are dominated.
+        7. Repair any leftover uncovered nodes.
+        """
         max_degree = (
             RandomizedDominatingSet.initialize(
                 network
